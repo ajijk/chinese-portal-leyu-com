@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>存档与重返 – leyu</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f8f4ed;
+      font-family: 'Georgia', 'Times New Roman', 'Noto Serif SC', serif;
+      color: #3c3a38;
+      line-height: 1.7;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* 主视觉 – 安静的书档 */
+    .hero {
+      background: #ece6db;
+      padding: 3rem 2.5rem;
+      border-radius: 36px 12px 36px 12px;
+      margin-bottom: 3rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+      position: relative;
+    }
+
+    .hero::before {
+      content: "✦";
+      font-size: 2rem;
+      color: #b49f87;
+      position: absolute;
+      top: 1.2rem;
+      right: 2rem;
+      opacity: 0.3;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 400;
+      letter-spacing: 2px;
+      color: #2f2b27;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero .sub {
+      font-size: 1rem;
+      color: #7d7167;
+      border-left: 3px solid #cbb7a4;
+      padding-left: 1rem;
+      margin-top: 0.4rem;
+    }
+
+    /* 卡片式段落 */
+    .card-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+      margin: 2.8rem 0 2.2rem;
+    }
+
+    .card {
+      background: #ffffffec;
+      border: 1px solid #e8dfd3;
+      border-radius: 28px 8px 28px 8px;
+      padding: 1.8rem 2rem 2rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+      transition: box-shadow 0.15s;
+    }
+
+    .card:hover {
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.03);
+    }
+
+    .card h2 {
+      font-size: 1.6rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+      margin-bottom: 0.8rem;
+      color: #4c443e;
+      border-bottom: 1px dashed #d9cec1;
+      padding-bottom: 0.4rem;
+    }
+
+    .card p {
+      margin-top: 0.6rem;
+    }
+
+    .card p:first-of-type {
+      margin-top: 0.2rem;
+    }
+
+    /* 引用块 – 用来放提示/存档理由 */
+    .pull-quote {
+      background: #f2ede4;
+      padding: 1.2rem 2rem 1.2rem 2.2rem;
+      border-radius: 60px 8px 60px 8px;
+      margin: 1.8rem 0 2rem;
+      font-style: normal;
+      border-left: 6px solid #b8a48c;
+      color: #45403b;
+      font-size: 0.98rem;
+    }
+
+    .pull-quote strong {
+      font-weight: 500;
+      color: #302c28;
+    }
+
+    /* 纯文字段落（场景/人群） */
+    .text-block {
+      margin: 1.6rem 0;
+      padding: 0.2rem 0;
+    }
+
+    .text-block .label {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #948b81;
+      margin-bottom: 0.2rem;
+    }
+
+    .text-block p + p {
+      margin-top: 1rem;
+    }
+
+    .inline-link {
+      color: #6f5a48;
+      text-decoration: none;
+      border-bottom: 1px solid #d0bcaa;
+      transition: border-color 0.15s, background 0.1s;
+    }
+
+    .inline-link:hover {
+      border-bottom: 1px solid #3f352e;
+      background: #f2ede3;
+    }
+
+    .faq-mini {
+      margin-top: 3rem;
+      padding: 1.5rem 1rem 0.5rem;
+      border-top: 1px solid #ddd3c6;
+    }
+
+    .faq-mini details {
+      margin-bottom: 0.8rem;
+      border-left: 2px solid transparent;
+      padding-left: 0.8rem;
+      transition: border-color 0.1s;
+    }
+
+    .faq-mini details[open] {
+      border-left-color: #b8a48c;
+    }
+
+    .faq-mini summary {
+      cursor: pointer;
+      font-weight: 500;
+      color: #4f4740;
+      list-style: none;
+      display: flex;
+      align-items: center;
+    }
+
+    .faq-mini summary::before {
+      content: "↪";
+      margin-right: 0.6rem;
+      color: #b8a48c;
+      font-size: 0.9rem;
+    }
+
+    .faq-mini details p {
+      margin: 0.5rem 0 0.8rem 1.3rem;
+      color: #5b534b;
+      font-size: 0.95rem;
+    }
+
+    /* 响应式 */
+    @media (max-width: 550px) {
+      body {
+        padding: 1.5rem 1rem 3rem;
+      }
+      .hero {
+        padding: 2rem 1.5rem;
+        border-radius: 24px 8px 24px 8px;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .card {
+        padding: 1.4rem 1.2rem 1.6rem;
+        border-radius: 20px 6px 20px 6px;
+      }
+      .pull-quote {
+        padding: 1rem 1.2rem;
+        border-radius: 32px 6px 32px 6px;
+      }
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #e3d9cd;
+      font-size: 0.85rem;
+      color: #8f857b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 主视觉 -->
+  <div class="hero">
+    <h1>leyu · 存档页</h1>
+    <div class="sub">有些地方值得第二次打开</div>
+  </div>
+
+  <!-- 第一张卡片：再次访问的理由 -->
+  <div class="card">
+    <h2>重读的安静入口</h2>
+    <p>书签栏里的站点，多半沉到了列表深处。偶尔翻到 <a href="https://chinese-portal-leyu.com" class="inline-link">leyu</a> 时，会想起第一次打开它——内容铺得从容，没有弹窗催促，也没有浮躁的动效。后来几次回去，发现它更新得克制，每篇都像有人认真校对过。</p>
+    <p>收藏它，不是因为功能有多新奇，而是那种「下次来还能找到同样气质」的信任感。页面还在，字体没变，连引用块的边距都和记忆里一样。</p>
+  </div>
+
+  <!-- 用途卡片 + 适合人群合并成两个小卡片，但保持视觉变化 -->
+  <div class="card-grid">
+    <!-- 用途 -->
+    <div class="card" style="border-radius: 12px 28px 12px 28px;">
+      <h2 style="font-size:1.4rem;">日常用途</h2>
+      <p>短篇收录、观点存档、语言材料。排版清晰，适合零散阅读。</p>
+      <p>工作日午间打开一页，不费眼，也不用处理突然弹出的订阅浮层。</p>
+    </div>
+    <!-- 适合人群 -->
+    <div class="card" style="border-radius: 12px 28px 12px 28px;">
+      <h2 style="font-size:1.4rem;">常来的读者</h2>
+      <p>对信息质量有要求的人，偏好安静版式，不介意一周只更新两三次。习惯用收藏夹替代关注按钮，但依然会手动回来看看。</p>
+      <p>如果你觉得大部分网站读起来太吵，这里可能刚好合适。</p>
+    </div>
+  </div>
+
+  <!-- 引用块：关于持续关注 -->
+  <div class="pull-quote">
+    <strong>存档提示：</strong> 持续关注并不需要每次刷新。把 <a href="https://chinese-portal-leyu.com" class="inline-link">leyu</a> 放在常驻标签页或者笔记软件里，隔段时间回来，内容会自然叠加。不依赖推送反而更记得住。
+  </div>
+
+  <!-- 自然段落：从收藏到重访 -->
+  <div class="text-block">
+    <div class="label">关于回顾</div>
+    <p>收藏夹里的地址，大部分只打开过一次。能让人第二次主动输入域名的，往往不是复杂的工具，而是那个空间的氛围——字体、间距、内容的呼吸感。每次回来都像走进一间固定的阅览室，桌椅位置没变，窗外天色不同。</p>
+    <p>如果你也在找这样一个可以定期回访的站点，不妨把 <a href="https://chinese-portal-leyu.com" class="inline-link">leyu</a> 放进稍后读清单。不必惦记，想起来时自然会发现新东西。</p>
+  </div>
+
+  <!-- FAQ 摘要：用details展示两个常见疑问，更接近文章脚注 -->
+  <div class="faq-mini">
+    <details>
+      <summary>站点频率？内容偏向？</summary>
+      <p>没有固定排期，每周 1–3 次。偏向人文笔记、语言观察和网海拾遗，偶尔有长注释。不追热点。</p>
+    </details>
+    <details>
+      <summary>为什么不用 RSS 或邮件订阅？</summary>
+      <p>纯粹是习惯问题。愿意手动回访的读者通常更专注。当然你也可以通过浏览器书签、备忘录或者任何你喜欢的方式记住它。</p>
+    </details>
+  </div>
+
+  <!-- footer 点缀，不喧宾夺主 -->
+  <footer>
+    <span>内容保持自然更新 · 收藏即信任</span>
+  </footer>
+
+</div>
+</body>
+</html>
